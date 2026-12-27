@@ -72,10 +72,43 @@
   }
 
   /* Carousel Styles */
-  .carousel-item img {
-    height: 170px;
+  .carousel-inner {
+    --slide-height: 17rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-inner {
+    --slide-height: 23rem;
+  }
+
+  .carousel-quote img {
+    top: 5.5rem;
+    transform: translateY(-50%);
     width: 100%;
-    object-fit: cover;
+    height: clamp(13rem, 68vw, 19rem);
+    object-position: right center;
+    mask-image: linear-gradient(to bottom, #000 calc(50% + 2rem), transparent calc(50% + 5rem));
+  }
+
+  .carousel-quote-caption {
+    align-items: center;
+    padding: 9.5rem 10% 2.25rem;
+    text-align: center;
+  }
+
+  .carousel-quote blockquote {
+    font-size: clamp(1.125rem, 4.9vw, 1.25rem);
+  }
+
+  .carousel-quote figcaption {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    padding: 1rem;
   }
 }
 

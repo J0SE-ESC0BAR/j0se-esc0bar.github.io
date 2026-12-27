@@ -1,0 +1,31 @@
+[
+  {
+    "image": "images/ia-automatizacion.webp",
+    "alt": "Una pinza robótica coloca un cubo luminoso en una cuadrícula de procesadores.",
+    "label": "Inteligencia artificial y automatización",
+    "quote": "«Para poder implementar exitosamente inteligencia artificial, se necesita **estandarización y automatización**».",
+    "source": "Red Hat",
+    "interval": 12000
+  },
+  {
+    "image": "images/Dino.jpg",
+    "alt": "Un dinosaurio con traje de astronauta en otro planeta.",
+    "label": "El potencial de la IA",
+    "description": "Dinosaurio generado por IA",
+    "interval": 5000
+  },
+  {
+    "image": "images/JAEM.png",
+    "alt": "Logotipo de JAEM",
+    "label": "Conectando con el Futuro",
+    "description": "Tecnología, soluciones y tutoriales en un solo lugar.",
+    "interval": 4000
+  },
+  {
+    "image": "images/code1.jpg",
+    "alt": "",
+    "label": "Código de Sueños",
+    "description": "Programa con pasión y esfuerzo, pues cada línea de código es una puerta abierta hacia la realización de tus sueños tecnológicos.",
+    "interval": 5000
+  }
+]
