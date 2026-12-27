@@ -1,4 +1,5 @@
-<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+<section id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel"
+         aria-label="Destacados" aria-roledescription="carrusel">
   <div class="carousel-indicators">
     {{- range $index, $slide := hugo.Data.carousel }}
       <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="{{ $index }}"
@@ -7,17 +8,21 @@
   </div>
   <div class="carousel-inner">
     {{- range $index, $slide := hugo.Data.carousel }}
-      <div class="carousel-item{{ if eq $index 0 }} active{{ end }}{{ if .quote }} carousel-quote{{ end }}" data-bs-interval="{{ .interval }}">
+      <div class="carousel-item carousel-{{ .theme }}{{ if eq $index 0 }} active{{ end }}" data-bs-interval="{{ .interval }}">
         <img class="d-block" src="{{ .image | relURL }}" alt="{{ .alt }}"{{ if eq $index 0 }} fetchpriority="high"{{ end }}>
         {{- if .quote }}
-          <figure class="carousel-quote-caption">
+          <figure class="carousel-copy">
             <blockquote>{{ .quote | markdownify }}</blockquote>
             <figcaption>{{ .source }}</figcaption>
           </figure>
         {{- else }}
-          <div class="carousel-caption">
-            <h5 class="lh-1 text-border">{{ .label }}</h5>
-            <p class="lh-1 text-border">{{ .description }}</p>
+          <div class="carousel-copy">
+            <span class="carousel-topic">{{ .topic }}</span>
+            <h2>{{ .label }}</h2>
+            <p>{{ .description }}</p>
+            {{- with .link }}
+              <a href="{{ .url | relURL }}">{{ .text }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            {{- end }}
           </div>
         {{- end }}
       </div>
@@ -31,4 +36,4 @@
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Siguiente</span>
   </button>
-</div>
+</section>

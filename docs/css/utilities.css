@@ -136,20 +136,8 @@
     margin-top: 3rem; /* coincide con la altura del header fijo en móvil */
   }
 
-  .carousel-caption > p {
-    font-size: smaller;
-  }
-
-  .carousel-caption > h5 {
-    font-size: medium;
-  }
-
   .carousel-indicators {
     margin-bottom: 0;
-  }
-
-  .carousel-caption {
-    padding-bottom: 0;
   }
 }
 /* List Page Styles */

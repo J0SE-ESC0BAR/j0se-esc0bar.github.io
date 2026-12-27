@@ -1,5 +1,6 @@
 [
   {
+    "theme": "quote",
     "image": "images/ia-automatizacion.webp",
     "alt": "Una pinza robótica coloca un cubo luminoso en una cuadrícula de procesadores.",
     "label": "Inteligencia artificial y automatización",
@@ -8,24 +9,32 @@
     "interval": 12000
   },
   {
+    "theme": "space",
     "image": "images/Dino.jpg",
     "alt": "Un dinosaurio con traje de astronauta en otro planeta.",
-    "label": "El potencial de la IA",
-    "description": "Dinosaurio generado por IA",
-    "interval": 5000
+    "topic": "Creatividad con IA",
+    "label": "Del Jurásico a Marte",
+    "description": "¿Y si la primera huella en Marte fuera de un dinosaurio? Así lo imaginó la IA.",
+    "interval": 8000
   },
   {
+    "theme": "profile",
     "image": "images/JAEM.png",
     "alt": "Logotipo de JAEM",
-    "label": "Conectando con el Futuro",
-    "description": "Tecnología, soluciones y tutoriales en un solo lugar.",
-    "interval": 4000
+    "topic": "Desarrollo de software",
+    "label": "Soy José Escobar",
+    "description": "Creé un sistema para bibliotecas en C# y un generador de códigos QR en Python.",
+    "link": { "url": "/projects/", "text": "Ver mis proyectos" },
+    "interval": 9000
   },
   {
+    "theme": "code",
     "image": "images/code1.jpg",
     "alt": "",
-    "label": "Código de Sueños",
-    "description": "Programa con pasión y esfuerzo, pues cada línea de código es una puerta abierta hacia la realización de tus sueños tecnológicos.",
-    "interval": 5000
+    "topic": "Tutoriales",
+    "label": "Código paso a paso",
+    "description": "Escribe tu primera consulta SQL, crea un formulario en C# o dibuja un diagrama con Mermaid.",
+    "link": { "url": "/posts/", "text": "Explorar artículos" },
+    "interval": 9000
   }
 ]

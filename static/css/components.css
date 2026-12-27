@@ -6,44 +6,118 @@
   color: var(--card-text-color);
 }
 
-/* Carousel */
-.carousel-container {
-  max-width: 992px;
-  margin: 0 auto;
-}
-
+/* Carrusel de inicio */
 .carousel-inner {
   --slide-height: clamp(18.75rem, 24vw, 30rem);
-}
-
-.carousel-item img {
-  height: var(--slide-height);
-  width: 100%;
-  object-fit: cover;
-}
-
-.carousel-quote {
+  --accent: #55e6fa;
   background: #031123;
 }
 
-.carousel-quote img {
+.carousel-item {
+  background: #031123;
+  overflow: hidden;
+}
+
+.carousel-item img {
   position: absolute;
   right: 0;
   width: 90%;
   height: 100%;
+  object-fit: cover;
   object-position: 70% 55%;
   mask-image: linear-gradient(to right, transparent, #0002 37%, #000 61%);
 }
 
-.carousel-quote-caption {
+.carousel-space {
+  --accent: #ffbc76;
+}
+
+.carousel-space img {
+  width: 66%;
+  object-position: 57% 46%;
+  mask-image: linear-gradient(to right, transparent, #0002 35%, #000 49%);
+}
+
+.carousel-profile {
+  background: radial-gradient(circle at 73% 50%, #0c4262, #031123 32%);
+}
+
+/* Integra el logotipo sobre una trama de puntos sin mostrar su fondo negro. */
+.carousel-profile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#6bdbff55 1px, transparent 1.5px) center / 18px 18px;
+  mask-image: radial-gradient(circle at 73% 50%, #000, transparent 34%);
+}
+
+.carousel-profile img {
+  width: 84%;
+  right: -15%;
+  object-position: center;
+  mask-image: none;
+  mix-blend-mode: screen;
+}
+
+.carousel-code img {
+  object-position: 65% 40%;
+  mask-image: linear-gradient(to right, transparent, #0003 50%, #000 64%);
+}
+
+.carousel-copy {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
   min-height: var(--slide-height);
   margin: 0;
   padding: 2rem 39% 3.5rem 11%;
   color: #fff;
+}
+
+.carousel-topic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: clamp(0.6875rem, 1vw, 0.875rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.carousel-copy h2 {
+  margin: 0.6rem 0;
+  font-size: clamp(1.625rem, 3.5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.carousel-copy p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
+  color: #d4e3f1;
+  text-wrap: pretty;
+}
+
+.carousel-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.carousel-copy a:hover,
+.carousel-copy a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .carousel-quote blockquote {
@@ -59,7 +133,7 @@
 }
 
 .carousel-quote strong {
-  color: #55e6fa;
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -72,11 +146,63 @@
   color: #c1d6e7;
 }
 
-.carousel-quote figcaption::before {
+.carousel-quote figcaption::before,
+.carousel-topic::before {
   content: "";
   width: 2rem;
   height: 2px;
-  background: var(--highlight-color);
+  background: var(--accent);
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 2rem;
+  height: 0.25rem;
+  opacity: 0.4;
+}
+
+.carousel-indicators [data-bs-target].active {
+  background-color: #55e6fa;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-fade .carousel-item {
+    --fade-time: 1s;
+    transition: opacity var(--fade-time) ease-in-out;
+  }
+
+  /* Bootstrap mantiene la imagen anterior debajo hasta completar el fundido. */
+  .carousel-fade .active:is(.carousel-item-start, .carousel-item-end) {
+    transition: opacity 0s var(--fade-time);
+  }
+
+  .carousel-copy {
+    animation: carousel-enter 0.7s 0.25s ease-out backwards;
+  }
+
+  .active:is(.carousel-item-start, .carousel-item-end) .carousel-copy {
+    animation: carousel-exit 0.3s ease-in forwards;
+  }
+
+  .carousel-item:not(.carousel-profile) img {
+    animation: carousel-zoom 10s ease-out backwards;
+  }
+
+  .carousel-indicators [data-bs-target] {
+    transition: opacity 0.5s ease, background-color 0.5s ease;
+  }
+
+  @keyframes carousel-enter {
+    from { opacity: 0; transform: translateY(0.8rem); }
+  }
+
+  @keyframes carousel-exit {
+    to { opacity: 0; transform: translateY(-0.4rem); }
+  }
+
+  @keyframes carousel-zoom {
+    from { scale: 1.045; }
+  }
 }
 
 .carousel-control-prev,

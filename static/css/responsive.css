@@ -75,6 +75,23 @@
   .carousel-inner {
     --slide-height: 17rem;
   }
+
+  .carousel-copy {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .carousel-copy h2 {
+    margin: 0.4rem 0;
+  }
+
+  .carousel-copy p,
+  .carousel-copy a {
+    font-size: 0.9375rem;
+  }
+
+  .carousel-copy a {
+    margin-top: 0.625rem;
+  }
 }
 
 @media (max-width: 576px) {
@@ -82,19 +99,52 @@
     --slide-height: 23rem;
   }
 
-  .carousel-quote img {
+  .carousel-item img {
     top: 5.5rem;
     transform: translateY(-50%);
+    right: 0;
     width: 100%;
     height: clamp(13rem, 68vw, 19rem);
-    object-position: right center;
     mask-image: linear-gradient(to bottom, #000 calc(50% + 2rem), transparent calc(50% + 5rem));
   }
 
-  .carousel-quote-caption {
+  .carousel-quote img {
+    object-position: right center;
+  }
+
+  .carousel-space img {
+    object-position: 80% 46%;
+  }
+
+  .carousel-profile {
+    background: radial-gradient(circle at 50% 5.5rem, #0c4262, #031123 12rem);
+  }
+
+  .carousel-profile::before {
+    mask-image: radial-gradient(ellipse 65% 46% at 50% 5.5rem, #000, transparent);
+  }
+
+  .carousel-profile img {
+    height: 19rem;
+  }
+
+  .carousel-copy {
     align-items: center;
     padding: 9.5rem 10% 2.25rem;
     text-align: center;
+  }
+
+  .carousel-topic::before {
+    display: none;
+  }
+
+  .carousel-copy h2 {
+    font-size: clamp(1.375rem, 6.5vw, 1.875rem);
+  }
+
+  .carousel-copy p {
+    text-wrap: balance;
+    line-height: 1.4;
   }
 
   .carousel-quote blockquote {
