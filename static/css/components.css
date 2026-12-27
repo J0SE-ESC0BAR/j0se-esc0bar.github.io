@@ -8,7 +8,7 @@
 
 /* Carrusel de inicio */
 .carousel-inner {
-  --slide-height: clamp(18.75rem, 24vw, 30rem);
+  --slide-height: 300px;
   --accent: #55e6fa;
   background: #031123;
 }
@@ -26,6 +26,10 @@
   object-fit: cover;
   object-position: 70% 55%;
   mask-image: linear-gradient(to right, transparent, #0002 37%, #000 61%);
+}
+
+.carousel-quote img {
+  max-width: 1500px;
 }
 
 .carousel-space {
@@ -72,8 +76,9 @@
   justify-content: center;
   min-height: var(--slide-height);
   margin: 0;
-  padding: 2rem 39% 3.5rem 11%;
+  padding: 1rem 39% 2.5rem 11%;
   color: #fff;
+  animation: carousel-enter 0.7s 0.25s ease-out backwards;
 }
 
 .carousel-topic {
@@ -89,7 +94,7 @@
 
 .carousel-copy h2 {
   margin: 0.6rem 0;
-  font-size: clamp(1.625rem, 3.5vw, 4rem);
+  font-size: clamp(1.625rem, 3.5vw, 3.25rem);
   font-weight: 600;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -127,7 +132,7 @@
   border: 0;
   background: none;
   color: inherit;
-  font: 500 clamp(1.125rem, 2.35vw, 2.75rem)/1.32 var(--font-family-heading);
+  font: 500 clamp(1.125rem, 2.35vw, 2.375rem)/1.32 var(--font-family-heading);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -158,6 +163,7 @@
   width: 2rem;
   height: 0.25rem;
   opacity: 0.4;
+  transition: opacity 0.5s ease, background-color 0.5s ease;
 }
 
 .carousel-indicators [data-bs-target].active {
@@ -165,44 +171,34 @@
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .carousel-fade .carousel-item {
-    --fade-time: 1s;
-    transition: opacity var(--fade-time) ease-in-out;
-  }
+/* Mantener el fundido del carrusel incluso si Bootstrap reduce el movimiento. */
+.carousel-fade .carousel-item {
+  --fade-time: 1s;
+  transition: opacity var(--fade-time) ease-in-out;
+}
 
-  /* Bootstrap mantiene la imagen anterior debajo hasta completar el fundido. */
-  .carousel-fade .active:is(.carousel-item-start, .carousel-item-end) {
-    transition: opacity 0s var(--fade-time);
-  }
+.carousel-fade .active:is(.carousel-item-start, .carousel-item-end) {
+  transition: opacity 0s var(--fade-time);
+}
 
-  .carousel-copy {
-    animation: carousel-enter 0.7s 0.25s ease-out backwards;
-  }
+.active:is(.carousel-item-start, .carousel-item-end) .carousel-copy {
+  animation: carousel-exit 0.3s ease-in forwards;
+}
 
-  .active:is(.carousel-item-start, .carousel-item-end) .carousel-copy {
-    animation: carousel-exit 0.3s ease-in forwards;
-  }
+.carousel-item:not(.carousel-profile) img {
+  animation: carousel-zoom 10s ease-out backwards;
+}
 
-  .carousel-item:not(.carousel-profile) img {
-    animation: carousel-zoom 10s ease-out backwards;
-  }
+@keyframes carousel-enter {
+  from { opacity: 0; transform: translateY(0.8rem); }
+}
 
-  .carousel-indicators [data-bs-target] {
-    transition: opacity 0.5s ease, background-color 0.5s ease;
-  }
+@keyframes carousel-exit {
+  to { opacity: 0; transform: translateY(-0.4rem); }
+}
 
-  @keyframes carousel-enter {
-    from { opacity: 0; transform: translateY(0.8rem); }
-  }
-
-  @keyframes carousel-exit {
-    to { opacity: 0; transform: translateY(-0.4rem); }
-  }
-
-  @keyframes carousel-zoom {
-    from { scale: 1.045; }
-  }
+@keyframes carousel-zoom {
+  from { scale: 1.045; }
 }
 
 .carousel-control-prev,
