@@ -1,6 +1,10 @@
 :root {
   --bs-bg-deep: #000328; /* fondo exterior */
   --bs-bg-mid:  #002d6fbf; /* panel central */
+  --page-width: 90rem;
+  --page-padding: 3rem;
+  /* Alinea el contenido de las franjas de ancho completo con el cuerpo. */
+  --content-inset: calc(max(0px, (100% - var(--page-width)) / 2) + var(--page-padding));
 }
 
 /* Estilos específicos para la página de inicio que usa la nueva estructura */
@@ -12,10 +16,9 @@ body.new-index-styles {
 /* Estilos para el contenedor central, aplicable donde se use la clase .mid-wrapper */
 .mid-wrapper {
   background: var(--bs-bg-mid);
-  max-width: 90rem; /* Ancho máximo del contenedor */
+  max-width: var(--page-width);
   margin: 0 auto; /* Centra el contenedor */
-  padding: 0rem 3rem; /* Espacio interno */
-  padding-top: 5rem;
+  padding: 5rem var(--page-padding) 0;
   /* Las clases de Bootstrap como d-flex, flex-column, etc., se aplican directamente en el HTML */
 }
 
@@ -164,13 +167,18 @@ body.new-index-styles {
 }
 
 @media (max-width: 576px) {
+  :root {
+    --page-padding: 1rem;
+    --intro-padding: 1.5rem;
+    --content-inset: calc(var(--page-padding) + var(--intro-padding));
+  }
+
   .error-section {
     min-height: 60vh;
     padding: 1rem 0;
   }
 
   .mid-wrapper {
-    padding: 0rem 1rem;
     padding-top: 3rem;
   }
 
@@ -191,7 +199,7 @@ body.new-index-styles {
   
   /* Responsive adjustments para la introducción */
   .intro-content {
-    padding: 1.5rem 1.5rem;
+    padding: var(--intro-padding);
   }
   
   .intro-text {

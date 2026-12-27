@@ -76,7 +76,7 @@
   justify-content: center;
   min-height: var(--slide-height);
   margin: 0;
-  padding: 1rem 39% 2.5rem 11%;
+  padding: 1rem 39% 2.5rem var(--content-inset);
   color: #fff;
   animation: carousel-enter 0.7s 0.25s ease-out backwards;
 }
@@ -203,14 +203,16 @@
 
 .carousel-control-prev,
 .carousel-control-next {
-  width: 10%;
+  width: min(10%, var(--content-inset));
 }
 
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
+  width: min(2.5rem, 75%);
+  height: auto;
+  aspect-ratio: 1;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 50%;
-  padding: 1.25rem;
   background-size: 60%;
 }
 

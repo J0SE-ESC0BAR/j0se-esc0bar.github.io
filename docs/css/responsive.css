@@ -77,7 +77,8 @@
   }
 
   .carousel-copy {
-    padding: 0.375rem 34% 1.5rem 11%;
+    padding-block: 0.375rem 1.5rem;
+    padding-right: 34%;
   }
 
   .carousel-topic {
@@ -132,11 +133,6 @@
   .carousel-profile img {
     width: 70%;
   }
-
-  .carousel-control-prev-icon,
-  .carousel-control-next-icon {
-    padding: 1rem;
-  }
 }
 
 @media (max-width: 320px) {
@@ -150,9 +146,8 @@
     width: 100% !important;
     height: 150px !important;
   }
-  .mid-wrapper {
-    padding: 0rem 0.5rem;
-    padding-top: 3rem;
+  :root {
+    --page-padding: 0.5rem;
   }
   .intro-about{
     padding: 0.5rem 0rem;
